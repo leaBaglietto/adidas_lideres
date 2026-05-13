@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADIDAS - Plan Líderes</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,100..900;1,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --surface: #121414;
+            --surface-container: #1A1A1A;
+            --on-surface: #e3e2e2;
+            --primary: #FFFFFF;
+            --on-primary: #000000;
+            --outline: #333333;
+            --background: #000000;
+            
+            --display-lg: 80px;
+            --headline-lg: 48px;
+            --headline-md: 24px;
+            --body-lg: 18px;
+            --body-md: 16px;
+            --label-bold: 12px;
+
+            --gutter: 24px;
+            --margin-desktop: 64px;
+            --margin-mobile: 16px;
+            --section-gap: 120px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--background);
+            color: var(--on-surface);
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.5;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4, .display-text {
+            font-family: 'Libre Franklin', sans-serif;
+            text-transform: uppercase;
+            color: var(--primary);
+            margin-bottom: 24px;
+        }
+
+        h1 { font-size: var(--display-lg); line-height: 1.1; letter-spacing: -0.02em; font-weight: 700; }
+        h2 { font-size: var(--headline-lg); line-height: 1.1; letter-spacing: -0.01em; font-weight: 700; }
+        h3 { font-size: var(--headline-md); line-height: 1.15; font-weight: 600; }
+        
+        p {
+            font-size: var(--body-lg);
+            margin-bottom: 16px;
+            color: #cfc4c5;
+        }
+
+        .label {
+            font-family: 'Poppins', sans-serif;
+            font-size: var(--label-bold);
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: var(--outline);
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .container {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 0 var(--margin-desktop);
+        }
+
+        section {
+            padding: var(--section-gap) 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+        }
+
+        /* Border layout */
+        .grid-layout {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: var(--gutter);
+        }
+
+        .col-4 { grid-column: span 4; }
+        .col-6 { grid-column: span 6; }
+        .col-8 { grid-column: span 8; }
+        .col-12 { grid-column: span 12; }
+
+        /* Components */
+        .card {
+            background-color: var(--surface-container);
+            border: 1px solid var(--outline);
+            padding: 48px;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.03), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.6s ease;
+        }
+
+        .card:hover {
+            border-color: #cfc4c5;
+            background-color: #1f1f1f;
+        }
+        
+        .card:hover::before {
+            transform: translateX(100%);
+        }
+
+        .image-container {
+            width: 100%;
+            height: 400px;
+            background-color: var(--surface-container);
+            border: 1px solid var(--outline);
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 24px;
+        }
+
+        .image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(100%) contrast(1.2);
+            transition: all 0.5s ease;
+        }
+
+        .image-container:hover img {
+            filter: grayscale(0%) contrast(1);
+            transform: scale(1.05);
+        }
+
+        .divider {
+            height: 1px;
+            background-color: var(--outline);
+            margin: 48px 0;
+            width: 100%;
+        }
+
+        .tag {
+            display: inline-block;
+            background-color: var(--outline);
+            color: var(--primary);
+            font-family: 'Poppins', sans-serif;
+            font-size: var(--label-bold);
+            font-weight: 700;
+            padding: 4px 12px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+
+        /* Animations */
+        .fade-element {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .fade-element.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .fade-element.fade-out {
+            opacity: 0;
+            transform: translateY(-40px);
+        }
+
+        /* Navbar placeholder */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 24px var(--margin-desktop);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--outline);
+        }
+
+        .logo {
+            font-family: 'Libre Franklin', sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: -1px;
+        }
+
+        /* Specific section styles */
+        #hero {
+            text-align: center;
+            background-image: linear-gradient(to bottom, rgba(0,0,0,0.3), var(--background)), url('hero_team_1778692562879.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            border-bottom: 1px solid var(--outline);
+        }
+
+        .large-quote {
+            font-family: 'Libre Franklin', sans-serif;
+            font-size: 40px;
+            line-height: 1.2;
+            color: var(--primary);
+            border-left: 4px solid var(--primary);
+            padding-left: 32px;
+            margin: 48px 0;
+            font-style: normal;
+        }
+
+        ul.minimal-list {
+            list-style: none;
+        }
+        
+        ul.minimal-list li {
+            border-bottom: 1px solid var(--outline);
+            padding: 24px 0;
+            font-size: var(--body-lg);
+            display: flex;
+            align-items: flex-start;
+            transition: all 0.3s ease;
+        }
+
+        ul.minimal-list li:hover {
+            padding-left: 16px;
+            color: var(--primary);
+        }
+
+        .number-indicator {
+            font-family: 'Libre Franklin', sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--outline);
+            margin-right: 24px;
+            min-width: 40px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            :root {
+                --display-lg: 48px;
+                --headline-lg: 32px;
+            }
+            .grid-layout { display: flex; flex-direction: column; }
+            .container { padding: 0 var(--margin-mobile); }
+            .large-quote { font-size: 28px; padding-left: 16px; }
+            section { padding: 64px 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">ADIDAS</div>
+        <div class="label" style="margin:0;">PLAN LÍDERES</div>
+    </nav>
+
+    <!-- Slide 1 -->
+    <section id="hero" class="fade-element">
+        <div class="container">
+            <span class="label">Joy Group | Mayo 2026</span>
+            <h1>PLAN LÍDERES</h1>
+            <p style="font-size: 24px; color: var(--primary);">Programa anual de desarrollo de equipos</p>
+        </div>
+    </section>
+
+    <!-- Slide 2 -->
+    <section class="fade-element">
+        <div class="container">
+            <div class="grid-layout">
+                <div class="col-4">
+                    <span class="label">Agenda</span>
+                    <h2>De qué vamos a hablar</h2>
+                </div>
+                <div class="col-8">
+                    <div class="card">
+                        <ul class="minimal-list">
+                            <li><span class="number-indicator">01</span> De dónde venimos</li>
+                            <li><span class="number-indicator">02</span> Lo que entendemos</li>
+                            <li><span class="number-indicator">03</span> Qué proponemos</li>
+                            <li><span class="number-indicator">04</span> Próximos pasos</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 3 -->
+    <section class="fade-element">
+        <div class="container">
+            <span class="label">01 / De dónde venimos</span>
+            <h2 style="margin-bottom: 64px;">Tres momentos que ordenan esta conversación.</h2>
+            
+            <div class="grid-layout">
+                <div class="col-4">
+                    <div class="card" style="height: 100%;">
+                        <h3>Offsite Marketing</h3>
+                        <span class="label" style="margin-top: 16px; margin-bottom: 16px;">Febrero 2026</span>
+                        <p>Llevamos a cabo el primer team building con el objetivo de leer al equipo en acción: sus dinámicas, su energía, sus tensiones.</p>
+                    </div>
+                </div>
+                <div class="col-4">
+                    <div class="card" style="height: 100%;">
+                        <h3>Reunión de brief</h3>
+                        <span class="label" style="margin-top: 16px; margin-bottom: 16px;">Abril 2026</span>
+                        <p>Profundizamos en el estado del equipo y definimos las necesidades para el siguiente paso.</p>
+                    </div>
+                </div>
+                <div class="col-4">
+                    <div class="card" style="height: 100%;">
+                        <h3>Hoy</h3>
+                        <p style="margin-top: 48px;">Presentamos a continuación, una propuesta construida para generar un upgrade al trabajo ya realizado.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 4 -->
+    <section class="fade-element">
+        <div class="container">
+            <div class="grid-layout">
+                <div class="col-6">
+                    <div class="image-container" style="height: 100%; min-height: 500px;">
+                        <img src="offsite_img_1778692576960.png" alt="Offsite Marketing">
+                    </div>
+                </div>
+                <div class="col-6" style="display: flex; flex-direction: column; justify-content: center;">
+                    <span class="label">01 / De dónde venimos</span>
+                    <h2>Lo que dejó el offsite de febrero</h2>
+                    <blockquote class="large-quote">
+                        "Veo talento. Veo experiencia. Veo ambición. Veo resiliencia. Pero también veo energía potente y dispersa, demasiadas voces al mismo tiempo y falta de síntesis."
+                    </blockquote>
+                    <p style="font-family: 'Libre Franklin'; font-size: 24px; color: var(--primary);">
+                        "No necesitan más intensidad. Necesitan más alineación."
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 5 -->
+    <section class="fade-element">
+        <div class="container">
+            <span class="label">01 / De dónde venimos</span>
+            <h2>Lo que escuchamos el 15/4</h2>
+            <p>Cuatro temas que se repitieron en la reunión de brief.</p>
+            <div class="divider"></div>
+            
+            <div class="grid-layout">
+                <div class="col-5">
+                    <div class="image-container" style="height: 100%; min-height: 500px;">
+                        <img src="four_pillars_1778694015805.png" alt="Pilares">
+                    </div>
+                </div>
+                <div class="col-7">
+                    <div class="grid-layout" style="gap: 24px;">
+                        <div class="col-6">
+                            <div class="card" style="margin-bottom: 24px; height: calc(50% - 12px);">
+                                <h3>Continuidad real</h3>
+                                <p>El offsite fue un buen comienzo. Este programa asegura que el impacto no se diluya con el tiempo.</p>
+                            </div>
+                            <div class="card" style="height: calc(50% - 12px);">
+                                <h3>Manejo de la presión</h3>
+                                <p>Líderes que operan en alta exigencia necesitan herramientas concretas para decidir mejor bajo presión.</p>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="card" style="margin-bottom: 24px; height: calc(50% - 12px);">
+                                <h3>Conversaciones difíciles</h3>
+                                <p>Las charlas incómodas existen en todo equipo. Lo que falta es el espacio estructurado y la confianza para darlas.</p>
+                            </div>
+                            <div class="card" style="height: calc(50% - 12px);">
+                                <h3>Simplicidad operativa</h3>
+                                <p>Un programa que arranca rápido, genera resultados visibles y construye confianza desde el primer paso.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 6 -->
+    <section class="fade-element" style="background-color: var(--surface-container); border-top: 1px solid var(--outline); border-bottom: 1px solid var(--outline);">
+        <div class="container">
+            <span class="label">02 / Lo que entendemos</span>
+            <p class="label">*Basado en el team building anterior y reunión de brief con Tamara</p>
+            
+            <div class="grid-layout" style="margin-top: 64px;">
+                <div class="col-8">
+                    <h2 style="font-size: 40px;">El equipo no necesita más herramientas de gestión.</h2>
+                    <p style="font-size: 24px; color: var(--primary); margin-bottom: 32px;">Tiene compromiso. Tiene capacidad individual. Tiene experiencia.</p>
+                    
+                    <p>Lo que necesita es <strong>aprender a convertir ese talento individual en motor colectivo</strong>: porque hoy cada uno avanza por su cuenta, y eso genera pérdida de foco, de tiempo y de resultado.</p>
+                    
+                    <p>Y necesita <strong>fortalecer su capacidad de operar como equipo en escenarios de presión continua</strong>, que es exactamente el contexto en el que este equipo vive todos los días.</p>
+                    
+                    <div class="divider"></div>
+                    <h3 style="color: var(--primary);">Sin eso, ningún proceso de alineación se sostiene en el tiempo.</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 7 -->
+    <section class="fade-element">
+        <div class="container">
+            <div class="grid-layout">
+                <div class="col-5">
+                    <div class="image-container" style="height: 600px;">
+                        <img src="coach_portrait_1778692595271.png" alt="Esteban Minoyetti">
+                    </div>
+                </div>
+                <div class="col-7">
+                    <span class="label">POR ESO SUMAMOS A</span>
+                    <h2 style="font-size: 64px; margin-bottom: 8px;">Esteban Minoyetti</h2>
+                    <p style="color: var(--primary); font-weight: bold; margin-bottom: 32px;">Team Identity Specialist. Trabaja vínculos de alta performance.</p>
+                    <p style="font-style: italic; border-left: 2px solid var(--outline); padding-left: 16px;">exactamente el gap que el reporte del primer team building marcó y que la conversación del 15/4 confirmó.</p>
+                    
+                    <div class="grid-layout" style="margin-top: 48px;">
+                        <div class="col-6">
+                            <span class="tag">DEPORTE</span>
+                            <ul class="minimal-list" style="font-size: 14px;">
+                                <li>Jaguares Super Rugby + UAR</li>
+                                <li>Los Pumas: "La Unión de Todos"</li>
+                                <li>Pumas Sevens: "La Máquina de los Sueños" (lema del documental Disney)</li>
+                                <li>Jackals MLR Dallas: primeras dos victorias del equipo</li>
+                            </ul>
+                        </div>
+                        <div class="col-6">
+                            <span class="tag">CORPORATIVO</span>
+                            <ul class="minimal-list" style="font-size: 14px;">
+                                <li>8 años coacheando C-suites de alto rendimiento</li>
+                                <li>Disney (Marketing), Puig (Cosmética), ABInBev</li>
+                                <li>Converse Global, Instituto Cardiovascular BA</li>
+                                <li>UAR Marketing, Mitrani & Caballero</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 8 -->
+    <section class="fade-element">
+        <div class="container">
+            <div class="card" style="padding: 80px;">
+                <span class="label">03 / Qué proponemos - Premisa</span>
+                <h2 style="font-size: 56px; max-width: 800px; margin: 32px 0;">El problema del equipo no es técnico. Es vincular.</h2>
+                <p style="font-size: 24px; color: var(--primary); max-width: 800px;">Cuando los vínculos son sólidos, las conversaciones difíciles se dan, los roles se respetan y los resultados mejoran.</p>
+                <div class="divider" style="max-width: 800px;"></div>
+                <p style="max-width: 800px;">Al estar centrado en lo vincular, este proceso solo funciona cuando la mejora de performance profesional del equipo va de la mano de un fortalecimiento de los vínculos entre sus integrantes y de un marcado crecimiento en la satisfacción y la plenitud de cada uno.</p>
+                <p style="max-width: 800px; font-weight: bold; color: var(--primary);">Por eso el foco de este programa está en las personas y en cómo se relacionan entre sí.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 9 & 10 -->
+    <section class="fade-element">
+        <div class="container">
+            <span class="label">03 / Qué proponemos - Marco Teórico</span>
+            <h2>Las Curvas de Laloux</h2>
+            <p style="max-width: 800px; margin-bottom: 48px;">Los equipos no evolucionan todos al mismo tiempo ni al mismo ritmo. Cada integrante está en un momento diferente, y eso impacta directamente en cómo funciona el grupo. Laloux identifica tres momentos culturales:</p>
+            
+            <div class="grid-layout">
+                <div class="col-4">
+                    <div class="card" style="height: 100%;">
+                        <span class="number-indicator">01</span>
+                        <h3 style="margin-top: 16px;">Cultura Competitiva</h3>
+                        <p>Cada uno busca destacarse individualmente.</p>
+                    </div>
+                </div>
+                <div class="col-4">
+                    <div class="card" style="height: 100%;">
+                        <span class="number-indicator">02</span>
+                        <h3 style="margin-top: 16px;">Cultura Motivacional</h3>
+                        <p>El equipo empieza a funcionar con un propósito común.</p>
+                    </div>
+                </div>
+                <div class="col-4">
+                    <div class="card" style="height: 100%; border-color: var(--primary);">
+                        <span class="number-indicator" style="color: var(--primary);">03</span>
+                        <h3 style="margin-top: 16px;">Cultura Transformacional</h3>
+                        <p>El equipo opera con confianza, alineación y visión colectiva.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="divider"></div>
+            <div class="grid-layout">
+                <div class="col-6">
+                    <div class="image-container">
+                        <img src="team_culture_1778692641909.png" alt="Team Culture">
+                    </div>
+                </div>
+                <div class="col-6" style="display: flex; flex-direction: column; justify-content: center;">
+                    <p style="font-size: 24px; color: var(--primary); margin-bottom: 32px;">El equipo de adidas tiene el potencial para llegar a la Cultura Transformacional. Para eso, primero hay que saber desde dónde parte cada uno.</p>
+                    <p>En febrero diagnosticamos al equipo. Ahora damos el siguiente paso: diagnosticamos a cada persona. <strong>Ese diagnóstico individual es el cimiento de todo lo que viene.</strong></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 11 -->
+    <section class="fade-element" style="background-color: var(--surface-container); border-top: 1px solid var(--outline); border-bottom: 1px solid var(--outline);">
+        <div class="container text-center">
+            <span class="label">03 / Qué proponemos</span>
+            <h2>El liderazgo que viene</h2>
+            <div class="grid-layout" style="margin-top: 48px;">
+                <div class="col-8">
+                    <p style="font-size: 24px; color: var(--primary);">El rol del Director de Marketing no es empujar al equipo para que avance. Es crear las condiciones para que el equipo avance solo.</p>
+                    <p style="margin-top: 24px;">Un equipo maduro no necesita que su líder le queme la cabeza con cada decisión. Necesita integrantes que se adueñen de su trabajo, que asuman sus objetivos como propios y que operen con autonomía real.</p>
+                    <p style="margin-top: 24px; font-weight: bold; padding-left: 24px; border-left: 2px solid var(--primary);">Ese es el cambio de paradigma que este programa propone: pasar de un equipo que espera dirección a un equipo que se dirige a sí mismo, liberando al liderazgo para hacer lo que realmente le corresponde.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 12, 13, 14 (Proceso y Timing) -->
+    <section class="fade-element">
+        <div class="container">
+            <span class="label">03 / Proceso y Timing</span>
+            <h2>Etapas del Programa</h2>
+            
+            <div class="image-container" style="height: 300px; margin-top: 32px;">
+                <img src="timing_process_1778694033120.png" alt="Proceso y Timing" style="object-position: center 30%;">
+            </div>
+            
+            <div class="grid-layout" style="margin-top: 48px;">
+                <!-- Etapa 1 -->
+                <div class="col-6">
+                    <div class="card" style="height: 100%;">
+                        <span class="tag">ETAPA 1</span>
+                        <h3>Diagnóstico</h3>
+                        <p class="label">Duración: 2 a 4 semanas</p>
+                        <p style="margin-top: 16px;">Elaborar un diagnóstico profundo del equipo en relación a los objetivos planteados.</p>
+                        <div class="divider" style="margin: 24px 0;"></div>
+                        <span class="label">HITOS</span>
+                        <ul class="minimal-list" style="font-size: 14px;">
+                            <li>Alineación con el liderazgo: deep-dive en la estrategia general.</li>
+                            <li>Pre-proceso: estudio del sistema y situación macro.</li>
+                            <li>Entrevistas personales con cada miembro y stakeholders.</li>
+                            <li>Cierre de etapa: diagnóstico y propuesta de acción específica.</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Etapa 2 -->
+                <div class="col-6">
+                    <div class="card" style="height: 100%;">
+                        <span class="tag">ETAPA 2</span>
+                        <h3>Implementación</h3>
+                        <p class="label">Duración: 4 a 6 meses</p>
+                        <p style="margin-top: 16px;">3 workshops de 6 horas cada 30/45 días + reunión final + asesoramiento al liderazgo.</p>
+                        <div class="divider" style="margin: 24px 0;"></div>
+                        <span class="label">LOS TRES WORKSHOPS</span>
+                        <ul class="minimal-list">
+                            <li><span class="number-indicator">01</span> Protagonismo y confianza</li>
+                            <li><span class="number-indicator">02</span> Conflicto y roles</li>
+                            <li><span class="number-indicator">03</span> Nuevos procesos</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 15, 16, 17, 18 (Workshops Detail) -->
+    <section class="fade-element">
+        <div class="container">
+            <div class="grid-layout">
+                <div class="col-5">
+                    <div class="image-container" style="height: 100%; min-height: 600px; position: sticky; top: 120px;">
+                        <img src="workshop_action_1778692623612.png" alt="Workshop Session">
+                    </div>
+                </div>
+                <div class="col-7">
+                    <span class="label">03 / Proceso y Timing - Detalle</span>
+                    
+                    <div class="card" style="margin-bottom: 24px;">
+                        <span class="tag">WORKSHOP 1</span>
+                        <h3>Protagonismo y confianza</h3>
+                        <p>Comenzamos por explicar el proceso y definir un enfoque protagonista sobre el mismo. Damos un marco teórico y exponemos al grupo a un ejercicio de confianza profunda para generar el "ambiente contenedor" que todo el proceso necesita. Definimos los pilares de interacción y alineamos las conductas del equipo a los mismos.</p>
+                    </div>
+
+                    <div class="card" style="margin-bottom: 24px;">
+                        <span class="tag">WORKSHOP 2</span>
+                        <h3>Conflicto y roles</h3>
+                        <p>Exponemos al equipo a diferentes ejercicios y herramientas de Liderazgo Adaptativo. Trabajamos sobre conceptos como Tensión Productiva y Escucha Activa.</p>
+                        <p>Cerramos con un ejercicio de Feedback Profundo que hace base sobre la confianza ampliada en el primer workshop y la pone al servicio de la funcionalidad del equipo, corrigiendo conductas ineficientes y definiendo los roles blandos de los integrantes.</p>
+                    </div>
+
+                    <div class="card" style="margin-bottom: 24px;">
+                        <span class="tag">WORKSHOP 3</span>
+                        <h3>Nuevos procesos</h3>
+                        <p>Profundizamos sobre el Propósito y los Objetivos que el equipo se propone alcanzar. Partiendo de los assets y sueños de cada uno de los integrantes, definimos el Propósito, los Objetivos y los Pilares de conducta que van a conformar la Identidad del Equipo.</p>
+                        <p>Definido eso, ponemos en crisis los procesos actuales de trabajo del equipo en relación al Liderazgo y a sus reportes. Juntos, definimos los nuevos procesos que le van a permitir al equipo perseguir su propósito y lograr sus objetivos.</p>
+                    </div>
+
+                    <div class="card" style="border-color: var(--primary);">
+                        <span class="tag" style="background-color: var(--primary); color: var(--background);">CIERRE</span>
+                        <h3>Presentación al Liderazgo</h3>
+                        <p>Es una presentación que el Equipo le hace al Liderazgo, en la que les proponen un nuevo proceso vincular, requerimientos, cambios de agendas, nuevas responsabilidades, objetivos e indicadores.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 19 -->
+    <section class="fade-element" style="background-color: var(--surface-container);">
+        <div class="container">
+            <span class="label">03 / Proceso y Timing</span>
+            <h2>Agenda Tentativa</h2>
+            <div class="divider"></div>
+            
+            <div class="grid-layout">
+                <div class="col-3">
+                    <span class="label" style="color: var(--primary); font-size: 18px;">JUNIO</span>
+                    <h4 style="margin-top: 8px;">Diagnóstico individual</h4>
+                    <p style="font-size: 14px;">Entrevistas 1 a 1 con cada integrante del equipo en las oficinas de adidas. 2 horas por persona. 9 entrevistas en total. Al cierre presentamos diagnóstico y propuesta de acción.</p>
+                </div>
+                <div class="col-3">
+                    <span class="label" style="color: var(--primary); font-size: 18px;">AGOSTO</span>
+                    <h4 style="margin-top: 8px;">Offsite – Workshops 1 y 2</h4>
+                    <p style="font-size: 14px;">3 días fuera de la oficina.<br>
+                    Día 1 - Llegada, almuerzo + W1.<br>
+                    Día 2 - Deporte + W2 + Cena.<br>
+                    Día 3 - Deporte + Cierre + almuerzo.</p>
+                </div>
+                <div class="col-3">
+                    <span class="label" style="color: var(--primary); font-size: 18px;">SEPTIEMBRE</span>
+                    <h4 style="margin-top: 8px;">Workshop 3</h4>
+                    <p style="font-size: 14px;">Nuevos procesos. Co-work en formato taller. El equipo construye su plan conjunto de trabajo.</p>
+                </div>
+                <div class="col-3">
+                    <span class="label" style="color: var(--primary); font-size: 18px;">SEP / OCT</span>
+                    <h4 style="margin-top: 8px;">Cierre</h4>
+                    <p style="font-size: 14px;">Presentación del plan al liderazgo en las oficinas de adidas. Cierre formal del programa.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 20 -->
+    <section class="fade-element">
+        <div class="container text-center">
+            <span class="label">04 / Próximos pasos</span>
+            <h2 style="font-size: 64px;">Por dónde arrancar</h2>
+            <p style="margin-bottom: 48px; color: var(--primary);">LO QUE NECESITAMOS DEFINIR EN CONJUNTO</p>
+            
+            <div class="grid-layout">
+                <div class="col-8" style="margin: 0 auto;">
+                    <ul class="minimal-list" style="text-align: left;">
+                        <li>Reunión con Adidas + Joy para presentar a Esteban y evacuar dudas sobre el programa.</li>
+                        <li>Armado de propuesta económica general en función a la devolución de adidas.</li>
+                        <li>Fecha de kickoff con el liderazgo.</li>
+                        <li>Lista de stakeholders a entrevistar.</li>
+                        <li>Coordinación de agendas para la ronda de entrevistas.</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div style="margin-top: 80px;">
+                <div class="logo" style="font-size: 48px;">ADIDAS</div>
+                <span class="label" style="margin-top: 8px;">IMPOSSIBLE IS NOTHING</span>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.15
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    // Si el elemento entra en la vista
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        entry.target.classList.remove('fade-out');
+                    } 
+                    // Opcional: efecto de fade-out al hacer scroll hacia arriba/abajo y salir
+                    else {
+                        // Comprobamos la posición de scroll relativa
+                        const bounding = entry.target.getBoundingClientRect();
+                        if (bounding.top > 0) {
+                            // Saliendo por abajo
+                            entry.target.classList.remove('visible');
+                        } else {
+                            // Saliendo por arriba
+                            entry.target.classList.add('fade-out');
+                            entry.target.classList.remove('visible');
+                        }
+                    }
+                });
+            }, observerOptions);
+
+            const elements = document.querySelectorAll('.fade-element');
+            elements.forEach(el => observer.observe(el));
+        });
+    </script>
+</body>
+</html>
